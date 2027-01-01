@@ -1,0 +1,43 @@
+let dadosGrade = null;
+//guarda os codigos das disciplinas ja marcadas(salvo no navegador)
+const CHAVE_STORAGE = "grade_uff_concluidas";
+let concluidas = new Set(JSON.parse(localStorage.getItem(CHAVE_STORAGE) || "[]"));
+//elementos da tela
+const container = document.getElementById("grade-container");
+const drawer = document.getElementById("drawer");
+const drawerConteudo = document.getElementById("drawer-conteudo");
+
+//carrega o JSON e inicia tudo
+async function iniciar() {
+    const resposta = await fetch("grade.json");
+    dadosGrade = await resposta.json();
+
+    document.getElementById("curso-titulo").textContent = dadosGrade.curso;
+    document.getElementById("curso-subtitulo".textContent = '${dadosGrade.instituicao} • Currículo ${dadosGrade.curriculo}');
+    
+    renderizar();   
+}
+
+//descobre o status real de cada materia
+function getStatus(disc){
+    if(concluidas.has(disc.codigo)) return "concluida";
+    //checagem de pre-requisitos
+    const prereqsOk = disc.prerequisitos.every((cod)=> concluidas.has(cod));
+    // Checa pré-requisito especial de períodos completos (ex: TCC00351)
+    const periodosReq = disc.prerequisitosPeriodosCompletos || [];
+    const periodosOk = periodosReq.every((numPeriodo) =>
+    dadosGrade.disciplinas
+      .filter((d) => d.periodo === numPeriodo)
+      .every((d) => concluidas.has(d.codigo))
+  );
+
+    return prereqsOk && periodosOk ? "disponivel" : "bloqueada";
+}
+//encontrar quais materias dependem de um dado codigo
+function atualizarProgresso(){
+    const total = dadosGrade.disciplinas.lenght;
+    const feitas = concluidas.size;
+    const pct = total ? Math.round((feitas / total) * 100) : 0;
+
+    const
+}

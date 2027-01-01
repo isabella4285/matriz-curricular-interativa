@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang = "pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name=""viewport" content=""width=device-width, initial-scale="1.0" />
+        <title>Mapa da Grade - Ciência da Computação UFF</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!--topo: titulo, progresso, legenda-->
+        <header class="topo">
+            <div class="topo-info">
+                <h1 id="curso-titulo">Carregando grade...</h1>
+                <p id="curso-subtitulo" class="subtitulo"></p>
+            </div>
+            <div class="progresso-box">
+                <div class="progresso-texto">
+                    <span id="progresso-label">0 / 0 disciplinas</span>
+                    <strong id="progresso-pct">0%</strong>
+                </div>
+                <div class="barra-fundo" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra-aria">
+                    <div class="barra-preenchimento" id="barra-fill"></div>
+                </div>
+            </div>
+            <div class="legenda-acoes">
+                <span class="badge concluida">✓ Concluída</span>
+                <span class="badge disponivel">○ Disponível</span>
+                <span class="badge bloqueada">🔒 Bloqueada</span>
+                <button id="btn-resetar" class="btn-secundario" type="button">Resetar</button>
+            </div>
+        </header>
+        <!--area principal, colunas de periodos-->
+        <main class="grade-container" id="grade-container" aria-label="Grade Curricular por período">
+        <!--JS aqui-->
+        </main>
+        <!--painel lateral de detalhes-->
+        <aside class="drawer" id="drawer" aria-hidden="true">
+            <button id="btn-fechar-drawer" class="btn-fechar" aria-label="Fechar detalhes">x</button>
+            <div id="drawe-conteudo"></div>
+        </aside>
+        <script src="app.js"></script>
+        <!-- id é onde o javascript vai buscar para atualizar a tela-->
+    </body>
+</html>
