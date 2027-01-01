@@ -21,6 +21,6 @@ Obs: Esta versão leva em consideração **apenas** disciplinas obrigatórias.
 ## Como rodar localmente
 Como o projeto carrega os dados via 'fetch("grade.json")', é necessário abrir por um servidor local:
 
-'''bash
+```bash
 # Usando Python
 python -m http.server 8000
